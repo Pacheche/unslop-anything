@@ -14,6 +14,6 @@ Adapted from [Vercel's code cleanup guide](https://github.com/vercel-labs/ui/blo
 
 When reviewing a branch, PR or uncommitted UI diff rather than a whole codebase (adapted from [Jakub Krehel's `interface-review` and `break`](https://github.com/jakubkrehel/skills)):
 
-- Scope findings strictly to surfaces affected by the diff — report regressions introduced by the change across accessibility, layout, typography, color, motion and product copy, without auditing untouched screens.
+- Scope findings strictly to surfaces affected by the diff. Report regressions introduced by the change across accessibility, layout, typography, color, motion and product copy, without auditing untouched screens.
 - Separate visual/interaction findings from general correctness/security code review (name a non-UI bug once and defer it to code review).
 - For any critical modified component, stress-test it against hostile states before signing off: very long unbroken strings, empty and high-count lists, broken images, `360px` width, `200%` text zoom, dark mode and `prefers-reduced-motion: reduce`.
