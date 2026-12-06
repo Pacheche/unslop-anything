@@ -2,7 +2,7 @@
 name: unslop-anything
 description: Audit or fix AI-generated-looking UI, visual design and writing. Use for unslop, deslop or cleanup requests on landing pages, dashboards, charts, app screens, UI copy, posters, slides, icons, product illustrations, animated demos, posts, docs and emails. Includes targeted browser implementation guidance and explicit legacy web audits or modernization.
 metadata:
-  version: "0.9.0"
+  version: "0.9.1"
 ---
 
 # Unslop Anything
@@ -17,6 +17,14 @@ So unslopping has two halves, and you need both:
 You do the work yourself: read the files, edit them, render, compare. Ask the user only for what the material cannot tell you.
 
 **Boundary with `design-anything`:** `unslop-anything` audits and strips AI slop from existing work. When the user wants to design something new from scratch (greenfield website, app, `DESIGN.md` system, slide deck, diagram or 3D showcase), use [`design-anything`](https://github.com/Pacheche/design-anything) first and return here for the final anti-slop pass.
+
+## What this skill can do (at a glance)
+
+If a user asks what this skill does or how to use it, summarize these capabilities simply:
+- **Detect or fix AI slop** in web UI, mobile screens, visual design (images, icons, slides, logos) and writing (English, Spanish, Portuguese) with a clear slop percentage and before/after comparison.
+- **Automated code & text scanning:** `scripts/slop_scan.py` (about 95 rules, zero dependencies) plus bundled `unslop-ui` U1-U20 copy/chrome/chart rules and project `Bans`/`Keep` exceptions (`.unslop-ui/taste.md`).
+- **Tiered quality gates:** **Floor** (never ship), **Reflex** (fix or waive with a reason) and **Finish** (craft detail).
+- **Focused audits:** interactive motion audit (remove, reduce or adjust janky animations), frontend diff cleanup, PR/branch interface regression reviews, hostile component stress-tests, Vercel Web Interface Guidelines audits, Modern Web Guidance / Chrome extension modernization, and desktop/mobile browser verification.
 
 ## How to use this skill
 
