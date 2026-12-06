@@ -2,7 +2,7 @@
 name: unslop-anything
 description: Audit or fix AI-generated-looking UI, visual design and writing. Use for unslop, deslop or cleanup requests on landing pages, dashboards, charts, app screens, UI copy, posters, slides, icons, product illustrations, animated demos, posts, docs and emails. Includes targeted browser implementation guidance and explicit legacy web audits or modernization.
 metadata:
-  version: "0.9.1"
+  version: "0.9.2"
 ---
 
 # Unslop Anything
@@ -14,7 +14,7 @@ So unslopping has two halves, and you need both:
 1. **Remove the defaults.** Find every named sign, fix it with a concrete value or a concrete sentence.
 2. **Add a decision.** A clean result that could belong to any product is the next template. The finished work must carry at least one thing that only this product, brand or writer would have.
 
-You do the work yourself: read the files, edit them, render, compare. Ask the user only for what the material cannot tell you.
+You do the work yourself: read the files, edit them, render, compare. Whenever the request is thin or misses key context (target screen/file, audience, whether to audit only or fix, or which brand elements must stay), pause and ask **at most 3 plain-language questions with numbered choices and one (Recommended) option** before editing, so anyone gets a tailored cleanup instead of generic changes. Skip waiting only if the user already gave the context or said "just do it".
 
 **Boundary with `design-anything`:** `unslop-anything` audits and strips AI slop from existing work. When the user wants to design something new from scratch (greenfield website, app, `DESIGN.md` system, slide deck, diagram or 3D showcase), use [`design-anything`](https://github.com/Pacheche/design-anything) first and return here for the final anti-slop pass.
 
