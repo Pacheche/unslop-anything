@@ -2,7 +2,7 @@
 name: unslop-anything
 description: Audit or fix AI-generated-looking UI, visual design and writing. Use for unslop, deslop or cleanup requests on landing pages, dashboards, charts, app screens, UI copy, posters, slides, icons, product illustrations, animated demos, posts, docs and emails. Includes targeted browser implementation guidance and explicit legacy web audits or modernization.
 metadata:
-  version: "0.9.2"
+  version: "0.10.0"
 ---
 
 # Unslop Anything

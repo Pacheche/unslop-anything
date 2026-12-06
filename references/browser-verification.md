@@ -7,4 +7,6 @@ Use the project's existing browser tests or the host's browser tool when appropr
 3. Check the affected focus order, keyboard actions, forms, errors and responsive behavior. Check reduced motion when the change affects motion. Use screenshots for visual evidence and snapshots or assertions for behavior. Check browser errors if the expected state fails to appear.
 4. Compare the same state before and after. Record the widths, task completed, evidence and checks still pending. Close any tool-owned browser session you opened when finished.
 
+For accessibility findings, use the browser's accessibility tree to confirm names, roles and reading order. Walk the keyboard path, including focus return after a dialog closes. Measure rendered tap targets on mobile and check contrast in the affected states against the actual background. Lighthouse can flag candidates. The [Chrome DevTools MCP accessibility guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/main/skills/a11y-debugging) (Apache-2.0) shows how to gather this evidence when that tool is available.
+
 A screenshot supports a visual claim. It does not establish that a link, form or keyboard path works.
