@@ -72,9 +72,9 @@ flowchart LR
 
 ## Scanner
 
-For web UI, [design references](references/design-references.md) covers art direction and screenshot-to-code. Use the [web interface audit](references/web-interface-audit.md) and [browser verification](references/browser-verification.md) to check the affected journeys.
+For web UI, use the [web interface audit](references/web-interface-audit.md) and [browser verification](references/browser-verification.md) to check the affected journeys.
 
-UI cleanup also supports project-specific Bans and Keep rules, tiered gates (**Floor / Reflex / Finish**), and PR/branch interface regression reviews. For selected work, see [editorial direction](references/editorial-direction.md), [interactive motion audit](references/motion-audit.md) and [frontend diff review](references/frontend-diff-review.md). For greenfield design, design systems, slide decks and diagrams, pair with [`design-anything`](https://github.com/Pacheche/design-anything).
+UI cleanup also supports project-specific Bans and Keep rules, tiered gates (**Floor / Reflex / Finish**), and PR/branch interface regression reviews. For selected audits, see [interactive motion audit](references/motion-audit.md) and [frontend diff review](references/frontend-diff-review.md). For greenfield design, editorial art direction, component vocabulary, product illustrations, design systems, slide decks and diagrams, pair with [`design-anything`](https://github.com/Pacheche/design-anything).
 
 `scripts/slop_scan.py` finds candidate signs in code (HTML, CSS, JSX, TSX, Vue, Svelte) and in text. About 95 rules, covering every pattern of the antiwebslop.com catalog that shows in code: color and glow tells, stock fonts and type scale problems, icon tiles, template copy, made-up proof, builder fingerprints (Lovable, v0, Bolt), default metadata, recipes copied from other anti-slop skills, skipped headings, primitive-shape SVG scenes, bounce easing and more. Writing rules cover Markdown and plain text in English, Spanish and Portuguese. Python 3, no dependencies.
 
@@ -99,9 +99,11 @@ references/upstream/             guide snapshots, examples, counters and license
 references/direction.md          how to decide what the product should look like, and its one rich moment
 references/polish.md             details, motion decisions and frame-by-frame checks for designed screens
 references/mobile.md             iOS and Android specifics
-references/component-vocabulary.md  precise names for overlays and controls
+references/motion-audit.md       remove, reduce or adjust interactive motion
+references/frontend-diff-review.md  diff cleanup, PR interface regressions and stress-testing
+references/web-interface-audit.md   accessibility, usability and behavior audit
+references/browser-verification.md  desktop and mobile browser checks
 references/visual-design.md      images, illustrations, icons, slides, logos, prompt recipe
-references/product-illustrations.md  faux product UI: framing, restraint, bento grids, demo motion, review
 references/writing.md            writing signs and the voice-preserving edit
 scripts/slop_scan.py             candidate finder for code and text
 ```

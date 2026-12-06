@@ -2,7 +2,7 @@
 name: unslop-anything
 description: Audit or fix AI-generated-looking UI, visual design and writing. Use for unslop, deslop or cleanup requests on landing pages, dashboards, charts, app screens, UI copy, posters, slides, icons, product illustrations, animated demos, posts, docs and emails. Includes targeted browser implementation guidance and explicit legacy web audits or modernization.
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
 ---
 
 # Unslop Anything
@@ -27,14 +27,11 @@ Paths are relative to this skill's folder. Load references on demand, never all 
 | Medium | Read |
 |---|---|
 | Web app, dashboard, landing page, any HTML/CSS/React/Vue/Svelte UI | `references/ui-signs.md`, `references/ui-passes.md`, `references/direction.md` |
-| Photography-led editorial direction requested | `references/editorial-direction.md` |
-| A design reference would help set web direction, or a screenshot is supplied | `references/design-references.md` |
 | Web interface accessibility, usability or behavior audit | `references/web-interface-audit.md`, `references/browser-verification.md` |
 | Excessive, slow or janky interactive motion | `references/motion-audit.md`, `references/polish.md` |
 | Frontend implementation cleanup, PR/branch interface regression review or component stress-test | `references/frontend-diff-review.md` |
 | Mobile app screen (iOS, Android, React Native, Flutter, SwiftUI) | the UI files above plus `references/mobile.md` |
 | Image, illustration, icon set, poster, social graphic, slide, logo | `references/visual-design.md`, `references/direction.md` |
-| Faux product UI: a hero or feature-card shot, a bento grid, an animated product demo or cursor walkthrough | `references/product-illustrations.md`, `references/direction.md` |
 | Writing: post, thread, article, email, docs, README, UI copy | `references/writing.md` |
 | UI copy, decorative chrome, charts or dashboards | `references/ui-cleanup.md`; use its U1–U20 pass within the scope below |
 | Web UI with HTML/CSS/client-side behavior to change, web modernization or a Chrome extension | `references/web-guidance.md`; consult it before choosing an implementation |
@@ -46,7 +43,7 @@ Then name the surface's mode, because it sets how much expression fits:
    - **Experience** (portfolio, gallery, showcase): the work leads from the first screen; the interface recedes.
    Pick it from the surface, not the company: a dev tool's landing page is Persuade, its docs are Read.
 
-   When the user asks for a specific overlay or component and the name is vague ("make a popup"), check `references/component-vocabulary.md` before building.
+   For constructive component vocabulary, editorial art direction, reference-led builds or faux product illustrations, use [`design-anything`](https://github.com/Pacheche/design-anything).
 
 2. **Pick the job.**
    - **Detect.** The user asks "is this slop?", wants an audit, or says not to change anything. Load the signs for the medium and any targeted UI or web reference needed to verify the reported issues. Do not edit. Answer in this shape:
@@ -65,7 +62,7 @@ Then name the surface's mode, because it sets how much expression fits:
 3. **Get the material in front of you.**
    - Code: find the files that render the screen. If you can run it, render it and take a screenshot. Judge what people see, not only the code.
    - A URL with no code: open it in a browser tool, screenshot it, and save the HTML as a local copy to work on. The output is a redesigned file the user can hand to whoever owns the site. Say so.
-   - Only a screenshot: use `references/design-references.md` to interpret the image. For a design the user owns or has permission to reproduce, a static reconstruction can serve as the comparison baseline. Otherwise use its transferable principles in an original design.
+   - Only a screenshot: rebuild a clean static baseline only when the user owns the design or has permission; otherwise use `design-anything` for original reference-led design work.
    - No browser or render tool, or the app will not start: extract the screen into a static HTML file and render that if you can; otherwise work from the code and list every visual check under `Not checked:`.
    - Writing: ask for the draft if it is not pasted. If the audience is unclear, ask one question: who reads this and where.
 
@@ -89,8 +86,8 @@ Then name the surface's mode, because it sets how much expression fits:
    - **Floor (never ship):** broken contrast/focus, missing `prefers-reduced-motion`, invented metrics/testimonials, broken mobile layout, `transition: all`, layout-property animation, `100vw` / root `overflow-x: hidden`.
    - **Reflex (fix or waive on the record):** common model defaults (eyebrows above every heading, tracked-caps labels, one italic word inside a roman heading, purple-blue gradients, card-in-card, middle-dot meta strings, emoji-as-icon). A build with a real brand reason may keep one explicitly documented in the report.
    - **Finish (craft detail):** optical alignment, concentric radii, copy rhythm — report and improve without blocking a ship.
-4. **Direction (heavy UI, visual design and product illustrations only).** Follow `references/direction.md`: product sentence, character, world, moments, signature, and for new looks three candidate directions before committing to one. Show the audit and the direction, then stop and wait for the user's answer, because changing direction later means redoing everything. Skip the wait only when the user already said "just do it"; then still put the three candidates (one line each) and why you chose one in the report.
-5. **Fix in passes.** UI: the pass order in `references/ui-passes.md`. Visual design: the order in `references/visual-design.md`. Product illustrations: plan, look, framing, screen, motion, then the review in `references/product-illustrations.md`. Writing: the workflow in `references/writing.md`. Finish one pass across the whole piece before starting the next.
+4. **Direction (heavy UI and visual design only).** Follow `references/direction.md`: product sentence, character, world, moments, signature, and for new looks three candidate directions before committing to one. Show the audit and the direction, then stop and wait for the user's answer, because changing direction later means redoing everything. Skip the wait only when the user already said "just do it"; then still put the three candidates (one line each) and why you chose one in the report.
+5. **Fix in passes.** UI: the pass order in `references/ui-passes.md`. Visual design: the order in `references/visual-design.md`. Writing: the workflow in `references/writing.md`. Finish one pass across the whole piece before starting the next.
 6. **Verify.** Render again (at most three renders per run) and look at the render at full size, region by region: colliding columns, clipped or overlapping text and misaligned edges only show there. Check against the audit list and the checklist of the reference you used. For anything that moves, step through the frames as `references/polish.md` describes. Run the scanner again. Anything still on the list gets fixed or explicitly justified. Then put the original and the result side by side at the same size and ask which one a visitor would rather use; if it is the original, go back to the direction. The target in fix mode is a slop level of 10% or less, with no builder fingerprints left; if you stop above that, say what blocks it (usually a decision or an asset only the user has).
    For a public site, an independent scorer gives a second opinion before and after: the free Slop Score at antiwebslop.com checks design, copy and builder fingerprints on the rendered page. Lighthouse measures speed and accessibility, not whether a page looks generic.
 7. **Report.** Slop level before and after, the direction, a few lines per pass about what changed, false positives you dropped, anything you could not check (`Not checked:`), and claims you need the user to confirm.
