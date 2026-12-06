@@ -9,3 +9,11 @@ Use when the request includes code cleanup, or for the code introduced by the cu
 For an existing `@ui-sdk/*` project, or when the user selects UI SDK for an interactive component, consult the [UI SDK guide](https://github.com/vercel-labs/ui/blob/e37003dd3cfd69cc9dd5deb24386a63473ab93f6/packages/core/skills/ui-sdk/SKILL.md). Match existing primitives for keyboard navigation, focus, dismissal, selection and ARIA. Check package stability and browser and framework support before selecting it for a new project.
 
 Adapted from [Vercel's code cleanup guide](https://github.com/vercel-labs/ui/blob/e37003dd3cfd69cc9dd5deb24386a63473ab93f6/.agents/skills/ui-sdk-unslop/SKILL.md).
+
+## PR / branch interface regression review
+
+When reviewing a branch, PR or uncommitted UI diff rather than a whole codebase (adapted from [Jakub Krehel's `interface-review` and `break`](https://github.com/jakubkrehel/skills)):
+
+- Scope findings strictly to surfaces affected by the diff — report regressions introduced by the change across accessibility, layout, typography, color, motion and product copy, without auditing untouched screens.
+- Separate visual/interaction findings from general correctness/security code review (name a non-UI bug once and defer it to code review).
+- For any critical modified component, stress-test it against hostile states before signing off: very long unbroken strings, empty and high-count lists, broken images, `360px` width, `200%` text zoom, dark mode and `prefers-reduced-motion: reduce`.

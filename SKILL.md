@@ -2,7 +2,7 @@
 name: unslop-anything
 description: Audit or fix AI-generated-looking UI, visual design and writing. Use for unslop, deslop or cleanup requests on landing pages, dashboards, charts, app screens, UI copy, posters, slides, icons, product illustrations, animated demos, posts, docs and emails. Includes targeted browser implementation guidance and explicit legacy web audits or modernization.
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # Unslop Anything
@@ -15,6 +15,8 @@ So unslopping has two halves, and you need both:
 2. **Add a decision.** A clean result that could belong to any product is the next template. The finished work must carry at least one thing that only this product, brand or writer would have.
 
 You do the work yourself: read the files, edit them, render, compare. Ask the user only for what the material cannot tell you.
+
+**Boundary with `design-anything`:** `unslop-anything` audits and strips AI slop from existing work. When the user wants to design something new from scratch (greenfield website, app, `DESIGN.md` system, slide deck, diagram or 3D showcase), use [`design-anything`](https://github.com/Pacheche/design-anything) first and return here for the final anti-slop pass.
 
 ## How to use this skill
 
@@ -29,7 +31,7 @@ Paths are relative to this skill's folder. Load references on demand, never all 
 | A design reference would help set web direction, or a screenshot is supplied | `references/design-references.md` |
 | Web interface accessibility, usability or behavior audit | `references/web-interface-audit.md`, `references/browser-verification.md` |
 | Excessive, slow or janky interactive motion | `references/motion-audit.md`, `references/polish.md` |
-| Frontend implementation cleanup or review of code changed in this pass | `references/frontend-diff-review.md` |
+| Frontend implementation cleanup, PR/branch interface regression review or component stress-test | `references/frontend-diff-review.md` |
 | Mobile app screen (iOS, Android, React Native, Flutter, SwiftUI) | the UI files above plus `references/mobile.md` |
 | Image, illustration, icon set, poster, social graphic, slide, logo | `references/visual-design.md`, `references/direction.md` |
 | Faux product UI: a hero or feature-card shot, a bento grid, an animated product demo or cursor walkthrough | `references/product-illustrations.md`, `references/direction.md` |
@@ -82,6 +84,11 @@ Then name the surface's mode, because it sets how much expression fits:
    - **Heavy** (50% or more): full process, direction first.
    - **Light** (10-40%): polish mode, with `references/polish.md`. Fix only what the audit found. Keep the palette, type, layout, voice and brand. Bigger ideas go in the report as suggestions.
    - **None** (0%): say so plainly. Offer two or three refinements with exact values and apply them only if the user agrees. Never change good work just to make it different.
+
+   Classify each finding into three gate tiers (adapted from Hallmark):
+   - **Floor (never ship):** broken contrast/focus, missing `prefers-reduced-motion`, invented metrics/testimonials, broken mobile layout, `transition: all`, layout-property animation, `100vw` / root `overflow-x: hidden`.
+   - **Reflex (fix or waive on the record):** common model defaults (eyebrows above every heading, tracked-caps labels, one italic word inside a roman heading, purple-blue gradients, card-in-card, middle-dot meta strings, emoji-as-icon). A build with a real brand reason may keep one explicitly documented in the report.
+   - **Finish (craft detail):** optical alignment, concentric radii, copy rhythm — report and improve without blocking a ship.
 4. **Direction (heavy UI, visual design and product illustrations only).** Follow `references/direction.md`: product sentence, character, world, moments, signature, and for new looks three candidate directions before committing to one. Show the audit and the direction, then stop and wait for the user's answer, because changing direction later means redoing everything. Skip the wait only when the user already said "just do it"; then still put the three candidates (one line each) and why you chose one in the report.
 5. **Fix in passes.** UI: the pass order in `references/ui-passes.md`. Visual design: the order in `references/visual-design.md`. Product illustrations: plan, look, framing, screen, motion, then the review in `references/product-illustrations.md`. Writing: the workflow in `references/writing.md`. Finish one pass across the whole piece before starting the next.
 6. **Verify.** Render again (at most three renders per run) and look at the render at full size, region by region: colliding columns, clipped or overlapping text and misaligned edges only show there. Check against the audit list and the checklist of the reference you used. For anything that moves, step through the frames as `references/polish.md` describes. Run the scanner again. Anything still on the list gets fixed or explicitly justified. Then put the original and the result side by side at the same size and ask which one a visitor would rather use; if it is the original, go back to the direction. The target in fix mode is a slop level of 10% or less, with no builder fingerprints left; if you stop above that, say what blocks it (usually a decision or an asset only the user has).
