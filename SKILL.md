@@ -2,7 +2,7 @@
 name: unslop-anything
 description: Audit or fix AI-generated-looking UI, visual design and writing. Use for unslop, deslop or cleanup requests on landing pages, dashboards, charts, app screens, UI copy, posters, slides, icons, product illustrations, animated demos, posts, docs and emails. Includes targeted browser implementation guidance and explicit legacy web audits or modernization.
 metadata:
-  version: "0.10.0"
+  version: "0.11.0"
 ---
 
 # Unslop Anything
@@ -73,6 +73,8 @@ Then name the surface's mode, because it sets how much expression fits:
    - Only a screenshot: rebuild a clean static baseline only when the user owns the design or has permission; otherwise use `design-anything` for original reference-led design work.
    - No browser or render tool, or the app will not start: extract the screen into a static HTML file and render that if you can; otherwise work from the code and list every visual check under `Not checked:`.
    - Writing: ask for the draft if it is not pasted. If the audience is unclear, ask one question: who reads this and where.
+
+For interaction audits or a second source scan, use [task evidence](references/task-evidence.md). Confirm the consequence on the relevant surface before proposing a change.
 
 ## Workflow
 
