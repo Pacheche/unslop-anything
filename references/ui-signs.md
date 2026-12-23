@@ -82,6 +82,9 @@ One sign proves nothing. Careful sites use a small uppercase label or a dot back
 - A subline that repeats the headline in other words ("Work smarter. A smarter way to get work done.") → a line that adds a fact.
 - Template lines: "Everything you need, in one place", "The future of X is here", "Why choose us?", "No fluff. Just results.", "Less noise. More signal.", "Fast. Simple. Secure.", "Take your business to the next level", "No more X theater", "Unlock the power of", "The AI-powered platform for modern teams", "Work smarter", and their Spanish forms ("Todo lo que necesitas, en un solo lugar", "El futuro del trabajo ya está aquí", "¿Por qué elegirnos?", "Sin relleno. Solo resultados.", "Desbloquea el poder de", "Lleva tu negocio al siguiente nivel", "Basta de teatro en las reuniones") `[scan]` → a fact about this product.
 - Generic system copy: "Are you sure? This action cannot be undone.", "No items yet", "Nothing here yet" `[scan]` → name the thing and the consequence ("Delete the board 'Q4 launch' and its 38 tasks?"); an empty state that says how to fill it ("No invoices this month. Import from Stripe").
+- "Silent", "quiet" or "silencioso" as a product virtue ("El CRM silencioso que trabaja por ti") → say what it does without being asked ("Sends the reminder 24 h before").
+- "Real" as an intensifier ("Resultados reales. Impacto real.") → the result, with its source; keep "real" where it separates two things (real time, real cost against estimate).
+- Buttons in two grammatical voices ("Ingresar" beside "Prueba gratis"), or tú, vos and usted mixed on one screen → one voice everywhere.
 - Buttons that say nothing (`Get started`, `Learn more`, `Submit`, `Empezar`, `Saber más`, `Enviar`) `[scan]` → the action the person wants (`Book a table`, `See pricing`, `Get directions`).
 - Benefits that fit any product: cards titled `Save time`, `Grow fast`, `Secure`, `Smart` with a two-word line ("Do more.", "Always.") `[scan: 2+]` → a fact only this product can claim ("Reminders go out by WhatsApp 24 h before").
 - Stacked negations: "No friction, no effort, no hassle", "Sin fricción, sin esfuerzo, sin complicaciones" `[scan]` → name the one thing that is really gone, with its fact ("Setup takes one CSV import").
@@ -129,12 +132,16 @@ For longer copy (hero text, feature blurbs, emails inside the product), also run
 - Success and error marks in stock green and red that ignore the page's palette → hues taken from the palette or shifted toward it, keeping the meaning a status needs.
 - A control floating next to what it acts on (a clear button beside a search box) → part of that element's states.
 - Charts with rainbow bars inside one series, glowing or pill-shaped bars, uppercase day labels → one series color, muted grid, quiet labels, one highlight on the value that matters.
+- A row of stat cards repeating figures already shown in the chart, balance or breakdown below → keep each figure once, where it is used.
 - Sparklines, mini bars and icons added to every stat card → label, number, change with its reference.
 - Equal cards side by side with the same layout → one lead element, smaller supporting ones, varied widths.
 - Spinners where the shape of the content is known `[scan]` → skeleton with the final geometry.
 - `0.0%`, `NaN`, empty charts shown as if they were data; errors shown as "empty" → an honest empty state that says how to fill it; errors distinct from empty.
 - A progress bar pinned at 100% red with "274.6%" → say how far over the limit it is.
 - Logo as a gradient tile with a sparkle, a glossy orb, a gradient wordmark → the product name in the interface family, plus a flat one-color mark if one exists.
+- A pricing table that steers instead of informing: a plan built to lose beside the target one, an anchor price nobody can buy, "Most popular" without data, a per-day price larger than the amount charged → comparable plans, the full charge and period first, a highlight with a stated reason.
+- Consent designed to be accepted: prechecked boxes, "Reject" smaller or a step further than "Accept", marketing bundled with the terms → equal choices, unchecked, separate. Report it even when the layout looks clean.
+- Prototype leftovers on screen: a raw database error, `undefined` in a greeting, an untranslated key, a relay email used as a name, a code sent to an empty address → a handled state with a next step. If the cause sits on the server, report it as a functional bug instead of hiding the text.
 - Clickable elements without `cursor: pointer`, hover-only affordances on touch screens, no visible focus ring → fix the states.
 
 ## 7. Layout and composition
@@ -186,6 +193,7 @@ For making or fixing the images themselves, use `references/visual-design.md`.
 - Abrupt slider or carousel cuts; popups whose close animation glitches → a short crossfade; test every open and close.
 - Text that turns bold on hover or selection `[scan]` → change color; a weight change reflows the line.
 - Things that grow in from `scale(0)` `[scan]` → start near full size (0.95-0.97) with opacity 0; real objects always have a shape.
+- States that swap in a single frame where people lose their place (last item to empty state, step to step, skeleton to content) → connect the two states (`references/motion-audit.md`). The fix is continuity, not more animation.
 - Bouncing dots or generic wave loaders → a calm skeleton of the real layout, timed steps, or an optimistic update.
 
 ## 10. Template look and fingerprints

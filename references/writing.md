@@ -69,6 +69,8 @@ Often-empty adverbs (keep only when they carry real emphasis or the writer's rhy
 - Repeated credibility seals ("trusted by", "award-winning", "the leading") more than once per piece → keep one, prove it with a number or a scene.
 - Generic urgency ("Don't miss out!", "Limited time!") → countable scarcity if real ("30 seats").
 
+- "Silent", "quiet" or "silencioso" as a virtue, and "real" as an intensifier ("real results, real impact") → the action it takes or the sourced result. Keep both words where they are literal.
+
 ### 6. Robotic rhythm `[scan: fragments]`
 
 - Stacked punchy fragments: "X. And Y. And Z." / "That's it. That's the whole thing." → complete sentences.

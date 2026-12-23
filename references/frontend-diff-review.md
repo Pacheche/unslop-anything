@@ -10,6 +10,19 @@ For an existing `@ui-sdk/*` project, or when the user selects UI SDK for an inte
 
 Adapted from [Vercel's code cleanup guide](https://github.com/vercel-labs/ui/blob/e37003dd3cfd69cc9dd5deb24386a63473ab93f6/.agents/skills/ui-sdk-unslop/SKILL.md).
 
+## Finished screen, unfinished product
+
+Generated apps often look complete while the browser is trusted with decisions it should not make. While reading the interface code, note these once, with file and line, and hand them to code or security review. Do not fix them as part of a visual cleanup unless asked:
+
+- A price, total, discount or role taken from the client; an admin screen that is only hidden.
+- A private key, or a public-prefixed variable holding one, in client code. Never copy its value into the report.
+- User text rendered as HTML; an upload checked only by its extension.
+- A submit handler with no pending state, so two taps create two records.
+- Server error text shown as is; a success message displayed before the server confirms.
+- A paid or AI call with no limit, timeout or bounded retry.
+
+This is a list of leads, not an audit. Confirm each one before calling it a vulnerability.
+
 ## PR / branch interface regression review
 
 When reviewing a branch, PR or uncommitted UI diff rather than a whole codebase (adapted from [Jakub Krehel's `interface-review` and `break`](https://github.com/jakubkrehel/skills)):
