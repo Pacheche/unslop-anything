@@ -136,6 +136,9 @@ For longer copy (hero text, feature blurbs, emails inside the product), also run
 - Sparklines, mini bars and icons added to every stat card → label, number, change with its reference.
 - Equal cards side by side with the same layout → one lead element, smaller supporting ones, varied widths.
 - Spinners where the shape of the content is known `[scan]` → skeleton with the final geometry.
+- A percentage that climbs on a timer instead of measuring work, or "Done" shown before the save is confirmed → an indeterminate state with a verb, then the real result.
+- A paste block on a password, code or email field `[scan]` → allow paste; it breaks password managers and helps nobody.
+- A raised action button in a tab bar styled like the selected tab → selection marks where you are, the action keeps its own shape.
 - `0.0%`, `NaN`, empty charts shown as if they were data; errors shown as "empty" → an honest empty state that says how to fill it; errors distinct from empty.
 - A progress bar pinned at 100% red with "274.6%" → say how far over the limit it is.
 - Logo as a gradient tile with a sparkle, a glossy orb, a gradient wordmark → the product name in the interface family, plus a flat one-color mark if one exists.
@@ -194,7 +197,7 @@ For making or fixing the images themselves, use `references/visual-design.md`.
 - Text that turns bold on hover or selection `[scan]` → change color; a weight change reflows the line.
 - Things that grow in from `scale(0)` `[scan]` → start near full size (0.95-0.97) with opacity 0; real objects always have a shape.
 - States that swap in a single frame where people lose their place (last item to empty state, step to step, skeleton to content) → connect the two states (`references/motion-audit.md`). The fix is continuity, not more animation.
-- Bouncing dots or generic wave loaders → a calm skeleton of the real layout, timed steps, or an optimistic update.
+- Bouncing dots or generic wave loaders where the layout or the steps are known → a calm skeleton of the real layout, timed steps, or an optimistic update. With neither known, one quiet indicator is fine.
 
 ## 10. Template look and fingerprints
 

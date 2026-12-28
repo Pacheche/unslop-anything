@@ -327,6 +327,37 @@ class AntiwebslopCatalog(unittest.TestCase):
         self.assertEqual(loud, [])
 
 
+    def test_paste_block_only_when_handler_just_cancels(self):
+        blocked = (
+            '<input onpaste="return false">',
+            '<input onpaste="event.preventDefault()">',
+            '<input onPaste={(e) => e.preventDefault()} />',
+            '<input onPaste={e => {\n  e.preventDefault();\n}} />',
+            '<input onPaste={() => false} />',
+            '<input onPaste={() => { return false; }} />',
+            '<input onPaste={function () { return false; }} />',
+            '<input onPaste={(e: React.ClipboardEvent) => { e.stopPropagation(); e.preventDefault(); }} />',
+            '<input onPaste={(e) => { e.preventDefault(); e.stopPropagation(); }} />',
+            '<input @paste.prevent />',
+            '<input v-on:paste.stop.prevent>',
+            '<input on:paste|preventDefault />',
+        )
+        allowed = (
+            '<input onPaste={handlePaste} />',
+            '<input onPaste={(e) => { e.preventDefault(); insert(clean(e)); }} />',
+            '<input onpaste="track()">',
+            '<input onpaste="return false || handle(event)">',
+            '<input onpaste="return false, track()">',
+            '<input onPaste={(e) => e.stopPropagation()} />',
+            '<input onPaste={() => track()} />',
+            '<input @paste.prevent="insertClean" />',
+            '<input on:paste|preventDefault={insertClean} />',
+            '<input onpaste="' + " " * 5000 + 'x">',
+        )
+        for src in blocked + allowed:
+            self.assertEqual("paste-block" in self.ui(src), src in blocked, src)
+
+
 class Cli(unittest.TestCase):
     def test_exit_codes(self):
         self.assertEqual(slop_scan.main([str(FIX / "clean.html")]), 0)

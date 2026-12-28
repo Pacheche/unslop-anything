@@ -281,6 +281,14 @@ UI_RULES = [
          keep=lambda m: faint_grey(m.group(1))),
     Rule("faq-accordion", "layout", r"<details\b|\b(?:Accordion(?:Item|Trigger)?|accordion-item)\b",
          "FAQ accordion in the template lineup: answer the two or three real questions in the page, open", min_count=3),
+    Rule("paste-block", "components",
+         r"\bonpaste\s*=\s*[\"'{]\s*"
+         r"(?:(?:\(\s*(?:\w+(?:\s*:\s*[\w.<>]+)?\s*)?\)|\w+)\s*=>\s*(?:false\s*\}|(?=\S))|function(?:\s+\w+)?\s*\(\s*(?:\w+\s*)?\)\s*)?"
+         r"(?:(?<=\})|(?:\{\s*)?(?:\w+\.stopPropagation\(\)\s*;\s*)*(?:return\s+false|(?:return\s+)?\w+\.preventDefault\(\))\s*"
+         r"(?:;\s*(?:return\s+false|\w+\.stopPropagation\(\))\s*)*(?:;\s*)?(?:\}\s*)?[\"'}])"
+         r"|(?:@|v-on:)paste(?=[.\w]*\.prevent\b)[.\w]+(?![\w.]|\s*=)"
+         r"|\bon:paste\|(?=[\w|]*preventDefault\b)[\w|]+(?![\w|]|\s*=)",
+         "paste blocked: allow it; it breaks password managers and long codes"),
     # 9. Motion
     Rule("loop-anim", "motion", r"\banimate-(?:pulse|ping|bounce|spin|float)\b|animation:[^;]*\binfinite\b",
          "looping animation: static, unless it marks something live or loading"),

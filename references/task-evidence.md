@@ -18,6 +18,11 @@ Choose web, mobile or universal where auto-detection is ambiguous. Exit 0 means 
 | Sign in | Three equal buttons obscure the returning action. Throttle the request, tap twice and check request count. Name the primary action, show pending state and recover inline. | Required SSO choices and account recovery remain reachable. |
 | Upload | Fail one of two files. A global retry may resend the success. Keep name, size and status per item, retry only the failure and announce the outcome. | An indeterminate stage is honest without byte progress. |
 | Buy | A discount hides the payable price or the confirmation. Restore the full cost beside the action and verify the updated cart. | A branded gradient and a centered short title can both pass. |
+| Undo | "Are you sure?" on a reversible action, or an optimistic change that stays after the server refuses. Force a failure and press twice. Restore the previous state, say so beside the object and act once. | Confirmation stays for irreversible, costly or shared effects. |
+| Fill in | Password rules appear only after failing, paste is blocked, or the format lives in a placeholder. Paste a long password and type a date. Show rules and format first, allow paste and reveal. | A generic button is clear when its heading names the task. |
+| Compare | Equal rows hide the difference, or the row name scrolls away. Scroll at 320 px. Offer differences only and keep the first column if data still fits. | Full tables where people audit every value. |
+| Watch a number | Digits jump or roll on every refresh. Go 99 to 100, below zero, and through five quick changes. Settle on the last value with stable width and announce it once. | A single count-up on a rare milestone. |
+| Wait | A percentage nobody measures, or "Done" before the save. Delay and then fail each stage. Use an indeterminate state and separate processing from saved. | A plain ring or dots when neither shape nor duration is known. |
 | Navigate | Cross diagonally into a submenu, then test arrows, Escape and touch. Fix premature dismissal or a tiny hit area. Separate delete from save. | Cursor tolerance only applies to pointer travel. |
 | Read | Try long labels, mixed numeric widths, enlarged text, RTL and dark mode. Preserve units and a stable reading edge. | Preserve intentional editorial alignment and accessible brand colors. |
 
