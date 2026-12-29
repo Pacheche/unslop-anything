@@ -2,7 +2,7 @@
 name: unslop-anything
 description: Audit or fix AI-generated-looking UI, visual design and writing. Use for unslop, deslop or cleanup requests on landing pages, dashboards, charts, app screens, UI copy, posters, slides, icons, product illustrations, animated demos, posts, docs and emails. Includes targeted browser implementation guidance and explicit legacy web audits or modernization.
 metadata:
-  version: "0.14.0"
+  version: "0.15.0"
   author: Pacheche
   source: https://github.com/Pacheche/unslop-anything
 ---
@@ -61,6 +61,7 @@ Then name the surface's mode, because it sets how much expression fits:
      Slop level: N% (heavy | light | none)
      <Category>
      - <sign>: <where: file:line, screen region or "quoted sentence"> -> <fix in a few words>
+     Dropped: <finding: evidence that it is deliberate, or none>
      Claims to confirm: <unverifiable claims, or none>
      Not checked: <what you could not see, or none>
      Want me to fix it?
@@ -88,6 +89,7 @@ For interaction audits or a second source scan, use [task evidence](references/t
    On Windows use `py` instead of `python3`. It needs only Python 3. Exit 0 means no candidates, 1 candidates, 2 nothing scanned.
    Scan only the target: the screen's files and the shared components and styles it uses, not the whole repo, unless the user asked for a repo-wide audit. For a repo-wide audit, use `--json` and group hits by rule before reading them. Confirm each hit by reading it. Drop false positives and say why in the report.
 2. **Audit.** Walk the signs file for the medium. One line per sign: what, where (`file:line`, screen region or quoted sentence), fix. Add signs the scanner cannot see: hierarchy, rhythm, composition, meaning.
+   **Then defend the work.** Before rating, argue the other side of every finding that would change a brand element, remove something or raise the level: is it in the brand, the brief, the platform's convention or the user's task? Drop the finding when you can point to that evidence (a file, a token, a sentence in the brief), and list it with its reason. "It might be on purpose" is not evidence, and Floor items are never excused. When subagents are available and the audit is large, give this pass to a fresh one with the findings and the source, without your reasoning.
    For UI, use U1–U16 where relevant during subtraction and copy review, and U17–U20 during authorized surface work. Count each finding under one of the existing slop categories for the overall rating. For changes to web platform behavior, consult the matching guide before editing and verify its applicable fallback.
 3. **Rate it.** Count the categories of the signs file (not the scanner's categories) that have at least one sign. File each sign under one category only, the first one that lists it. That count times 10 is the slop level. In UI, the last category counts for builder fingerprints always, and for template-look signs only when the other nine are empty. Then pick the mode:
    - **Heavy** (50% or more): full process, direction first.
