@@ -23,6 +23,9 @@ Choose web, mobile or universal where auto-detection is ambiguous. Exit 0 means 
 | Compare | Equal rows hide the difference, or the row name scrolls away. Scroll at 320 px. Offer differences only and keep the first column if data still fits. | Full tables where people audit every value. |
 | Watch a number | Digits jump or roll on every refresh. Go 99 to 100, below zero, and through five quick changes. Settle on the last value with stable width and announce it once. | A single count-up on a rare milestone. |
 | Wait | A percentage nobody measures, or "Done" before the save. Delay and then fail each stage. Use an indeterminate state and separate processing from saved. | A plain ring or dots when neither shape nor duration is known. |
+| Go through steps | The main button moves between steps, or sits disabled with no reason. Leave a field empty and press it by keyboard. Keep its place, name the step and write what is missing beside it. | A disabled button is clear when the missing field is the only thing on screen. |
+| Return | Open the tenth item and go back: the list restarts at the top or loses its filters. Restore position, filters and focus on that item. | Starting at the top after a new search or an explicit refresh. |
+| Refresh | Known content is replaced by a skeleton, or new rows push the one about to be tapped. Throttle, then tap while it loads. Keep the saved copy marked "Updating…" and hold new rows behind a button. | Hiding a stale price, balance or seat until it is checked. |
 | Navigate | Cross diagonally into a submenu, then test arrows, Escape and touch. Fix premature dismissal or a tiny hit area. Separate delete from save. | Cursor tolerance only applies to pointer travel. |
 | Read | Try long labels, mixed numeric widths, enlarged text, RTL and dark mode. Preserve units and a stable reading edge. | Preserve intentional editorial alignment and accessible brand colors. |
 

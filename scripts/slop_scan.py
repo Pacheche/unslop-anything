@@ -29,7 +29,7 @@ HYPE = (r"supercharg\w*|seamless\w*|unlock\w*|revolutioni[sz]\w*|game[- ]?chang\
         r"impulsad[oa] por IA|potenciad[oa] por IA|alavanc\w*|sem esfor[cç]o|movid[oa] a IA|world[- ]class|enterprise[- ]grade|"
         r"empower\w*|streamlin\w*|desbloque\w*|el poder de|the power of|sin fricci[oó]n|sem atrito")
 
-EMOJI = r"[\U0001F300-\U0001FAFF☀-➿⭐⭕✨]"
+EMOJI = r"[\U0001F300-\U0001FAFF☀-➿⭐⭕✨⌚⌛⏩-⏳]"
 HUES = r"(?:purple|violet|indigo|fuchsia|pink|blue|cyan|sky|teal|emerald|rose|orange|amber)"
 
 
@@ -162,7 +162,7 @@ UI_RULES = [
     Rule("off-grid-css", "spacing", r"\b(?:margin|padding|gap|row-gap|column-gap)(?:-(?:top|right|bottom|left|inline|block))?:\s*([^;}\n]+)",
          "off-grid spacing: use a 4px step", keep=lambda m: any(off_grid(n) for n in re.findall(r"(\d+)px", m.group(1)))),
     # 5. Copy
-    Rule("greeting", "copy", r"(?:Welcome back|Good (?:morning|afternoon|evening)|Hey|Hi|Hello|Morning|Bienvenid[oa] de nuevo|Hola|Buen(?:os|as) (?:d[ií]as|tardes|noches)|Bem-vind[oa] de volta|Ol[áa]|Bom dia|Boa (?:tarde|noite))\s*,?\s+\{?[\w.$]+\}?\s*(?:!|👋|<)",
+    Rule("greeting", "copy", r"\b(?:(?:Welcome|Bienvenid[oa]s?|Bem-vind[oa]s?)(?=\s*,)|Welcome back|Good (?:morning|afternoon|evening)|Hey|Hi|Hello|Morning|Bienvenid[oa]s? de nuevo|Hola|Buen(?:os|as) (?:d[ií]as|tardes|noches)|Bem-vind[oa]s? de volta|Ol[áa]|Bom dia|Boa (?:tarde|noite))\s*,?\s+\{?[\w.$]+\}?\s*(?:!|👋|<)",
          "greeting headline: title the context (page or period) instead"),
     Rule("exclamation", "copy", r">(?:[^<{}\n]|\{[^{}\n]*\})*[A-Za-zÀ-ÿ0-9}](?:[^<{}\n]|\{[^{}\n]*\})*!+\s*<|!!(?=\s*[\"'`<)\n]|\s*$)",
          "exclamation in interface text: plain statement"),

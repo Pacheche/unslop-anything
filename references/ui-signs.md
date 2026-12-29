@@ -145,6 +145,7 @@ For longer copy (hero text, feature blurbs, emails inside the product), also run
 - A pricing table that steers instead of informing: a plan built to lose beside the target one, an anchor price nobody can buy, "Most popular" without data, a per-day price larger than the amount charged → comparable plans, the full charge and period first, a highlight with a stated reason.
 - Consent designed to be accepted: prechecked boxes, "Reject" smaller or a step further than "Accept", marketing bundled with the terms → equal choices, unchecked, separate. Report it even when the layout looks clean.
 - Prototype leftovers on screen: a raw database error, `undefined` in a greeting, an untranslated key, a relay email used as a name, a code sent to an empty address → a handled state with a next step. If the cause sits on the server, report it as a functional bug instead of hiding the text.
+- A selected option told apart only by its color → a check or a thicker border as well, with its space reserved so nothing shifts.
 - Clickable elements without `cursor: pointer`, hover-only affordances on touch screens, no visible focus ring → fix the states.
 
 ## 7. Layout and composition
